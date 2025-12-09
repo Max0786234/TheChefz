@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.Recipe_name }} - The Chefz's{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('search') }}" class="btn btn-outline-secondary mb-3">
+            <i class="bi bi-arrow-left"></i> Back to Search
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-5 mb-4">
+        {% if recipe.Image_URL %}
+        <img src="{{ recipe.Image_URL }}" class="img-fluid rounded shadow" alt="{{ recipe.Recipe_name }}"
+             onerror="this.src='https://via.placeholder.com/600x400?text=No+Image'">
+        {% else %}
+        <img src="https://via.placeholder.com/600x400?text=No+Image" class="img-fluid rounded shadow" alt="No Image">
+        {% endif %}
+    </div>
+    <div class="col-md-7">
+        <h1 class="display-4 mb-3">{{ recipe.Recipe_name }}</h1>
+        
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <p><strong><i class="bi bi-clock"></i> Prep Time:</strong> {{ recipe.Prep_time or 'N/A' }}</p>
+                <p><strong><i class="bi bi-hourglass-split"></i> Total Time:</strong> {{ recipe.Total_time or 'N/A' }}</p>
+                <p><strong><i class="bi bi-people"></i> Servings:</strong> {{ recipe.Servings or 'N/A' }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong><i class="bi bi-globe"></i> Cuisine:</strong> {{ recipe.Cuisine or 'N/A' }}</p>
+                <p><strong><i class="bi bi-person"></i> Author:</strong> {{ recipe.Author or 'N/A' }}</p>
+                {% if recipe.diet_type %}
+                <p><strong><i class="bi bi-heart"></i> Diet Type:</strong> {{ recipe.diet_type }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if recipe.Calories %}
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-clipboard-data"></i> Nutritional Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>Calories:</strong> {{ recipe.Calories }}
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Protein:</strong> {{ recipe.Protein or 'N/A' }}g
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Carbs:</strong> {{ recipe.Carbs or 'N/A' }}g
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Fat:</strong> {{ recipe.Fat or 'N/A' }}g
+                    </div>
+                </div>
+                {% if recipe.Fiber or recipe.Sugar or recipe.Sodium %}
+                <hr>
+                <div class="row">
+                    {% if recipe.Fiber %}
+                    <div class="col-md-4"><strong>Fiber:</strong> {{ recipe.Fiber }}g</div>
+                    {% endif %}
+                    {% if recipe.Sugar %}
+                    <div class="col-md-4"><strong>Sugar:</strong> {{ recipe.Sugar }}g</div>
+                    {% endif %}
+                    {% if recipe.Sodium %}
+                    <div class="col-md-4"><strong>Sodium:</strong> {{ recipe.Sodium }}mg</div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if recipe.Recipe_URL %}
+        <div class="mb-3">
+            <a href="{{ recipe.Recipe_URL }}" target="_blank" class="btn btn-outline-primary">
+                <i class="bi bi-box-arrow-up-right"></i> View Original Recipe
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Ingredients</h5>
+            </div>
+            <div class="card-body">
+                {% if recipe.Ingredient_Names %}
+                <ul class="list-unstyled ps-0">
+                    {% for ingredient in recipe.Ingredient_Names.split(' || ') %}
+                        {% if ingredient.strip() %}
+                        <li class="mb-2 d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i> 
+                            <span class="flex-grow-1">{{ ingredient.strip() }}</span>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+                {% elif recipe.Ingredients %}
+                <ul class="list-unstyled ps-0">
+                    {% for ingredient in recipe.Ingredients.split(' || ') %}
+                        {% if ingredient.strip() %}
+                        <li class="mb-2 d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i> 
+                            <span class="flex-grow-1">{{ ingredient.strip() }}</span>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted">No ingredients listed.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ol"></i> Instructions</h5>
+            </div>
+            <div class="card-body">
+                {% if recipe.Instructions %}
+                <ol class="list-group list-group-numbered ps-0">
+                    {% for instruction in recipe.Instructions.split(' || ') %}
+                        {% if instruction.strip() %}
+                        <li class="list-group-item border-0 border-bottom px-0 py-3 mb-2">
+                            <span class="ms-2">{{ instruction.strip() }}</span>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+                </ol>
+                {% else %}
+                <p class="text-muted">No instructions available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if recipe.Cook_Note %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card bg-warning bg-opacity-10">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-lightbulb"></i> Cook's Note</h5>
+                <p class="card-text">{{ recipe.Cook_Note }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}How to Use - The Chefz's{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 mb-3 text-center">
+            <i class="bi bi-question-circle text-warning"></i> How to Write Recipe Prompts
+        </h1>
+        <p class="lead text-center text-muted">Learn how to use natural language to find your perfect recipes!</p>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-lg-8 offset-lg-2">
+        <!-- Introduction -->
+        <div class="card shadow-sm mb-4 border-0">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-3">
+                    <i class="bi bi-lightbulb-fill text-warning"></i> What is Natural Language Search?
+                </h3>
+                <p class="card-text">
+                    Our AI-powered recipe search understands natural language! Instead of filling out complex forms, 
+                    just describe what you want in plain English. Our system will automatically understand your preferences 
+                    and find matching recipes.
+                </p>
+            </div>
+        </div>
+
+        <!-- Basic Examples -->
+        <div class="card shadow-sm mb-4 border-0" style="border-left: 4px solid #ff6b35 !important;">
+            <div class="card-header bg-white border-0 pb-0">
+                <h3 class="mb-0">
+                    <i class="bi bi-star-fill text-warning"></i> Basic Examples
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <strong class="text-success">✓ Good:</strong><br>
+                            <code>"chicken recipes with vegetables"</code>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <strong class="text-success">✓ Good:</strong><br>
+                            <code>"vegetarian pasta dishes"</code>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <strong class="text-success">✓ Good:</strong><br>
+                            <code>"easy breakfast recipes"</code>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <strong class="text-success">✓ Good:</strong><br>
+                            <code>"high energy lunch ideas"</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ingredients Section -->
+        <div class="card shadow-sm mb-4 border-0" style="border-left: 4px solid #4ecdc4 !important;">
+            <div class="card-header bg-white border-0 pb-0">
+                <h3 class="mb-0">
+                    <i class="bi bi-list-check text-info"></i> Including Ingredients
+                </h3>
+            </div>
+            <div class="card-body">
+                <p>Mention the ingredients you want in your recipe. The system will find recipes that contain them.</p>
+                <div class="alert alert-info">
+                    <strong>Examples:</strong>
+                    <ul class="mb-0 mt-2">
+                        <li><code>"recipes with chicken and tomatoes"</code></li>
+                        <li><code>"pasta with mushrooms and garlic"</code></li>
+                        <li><code>"salmon recipes with lemon"</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Excluding Ingredients -->
+        <div class="card shadow-sm mb-4 border-0" style="border-left: 4px solid #ff6b6b !important;">
+            <div class="card-header bg-white border-0 pb-0">
+                <h3 class="mb-0">
+                    <i class="bi bi-x-circle-fill text-danger"></i> Excluding Ingredients
+                </h3>
+            </div>
+            <div class="card-body">
+                <p>Use words like "no", "not", "without", "exclude", or "avoid" to exclude ingredients.</p>
+                <div class="alert alert-warning">
+                    <strong>Examples:</strong>
+                    <ul class="mb-0 mt-2">
+                        <li><code>"chicken recipes without onions"</code></li>
+                        <li><code>"vegetarian dishes, no mushrooms"</code></li>
+                        <li><code>"breakfast recipes, avoid eggs"</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diet Types -->
+        <div class="card shadow-sm mb-4 border-0" style="border-left: 4px solid #95e1d3 !important;">
+            <div class="card-header bg-white border-0 pb-0">
+                <h3 class="mb-0">
+                    <i class="bi bi-heart-fill text-success"></i> Diet Preferences
+                </h3>
+            </div>
+            <div class="card-body">
+                <p>Specify your dietary preferences. The system recognizes these keywords:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul>
+                            <li><strong>Vegan</strong> - "vegan recipes"</li>
+                            <li><strong>Vegetarian</strong> - "vegetarian dishes"</li>
+                            <li><strong>Eggitarian</strong> - "eggitarian meals"</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul>
+                            <li><strong>Pescatarian</strong> - "pescatarian food"</li>
+                            <li><strong>Non-Vegetarian</strong> - "non veg" or "non-veg"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="alert alert-success mt-3">
+                    <strong>Example:</strong> <code>"vegan pasta recipes with vegetables"</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Difficulty Levels -->
+        <div class="card shadow-sm mb-4 border-0" style="border-left: 4px solid #f38181 !important;">
+            <div class="card-header bg-white border-0 pb-0">
+                <h3 class="mb-0">
+                    <i class="bi bi-speedometer2 text-danger"></i> Difficulty Levels
+                </h3>
+            </div>
+            <div class="card-body">
+                <p>Specify how easy or difficult you want the recipe to be:</p>
+                <div class="row text-center mb-3">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded">
+                            <i class="bi bi-check-circle-fill text-success" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Easy</h5>
+                            <p class="small mb-0">Quick and simple recipes</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded">
+                            <i class="bi bi-dash-circle-fill text-warning" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Medium</h5>
+                            <p class="small mb-0">Moderate complexity</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded">
+                            <i class="bi bi-x-circle-fill text-danger" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Hard</h5>
+                            <p class="small mb-0">Advanced cooking skills</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-info">
+                    <strong>Examples:</strong>
+                    <ul class="mb-0 mt-2">
+                        <li><code>"easy chicken recipes"</code></li>
+                        <li><code>"hard baking recipes"</code></li>
+                        <li><code>"medium difficulty pasta dishes"</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Energy Levels -->
+        <div class="card shadow-sm mb-4 border-0" style="border-left: 4px solid #fce38a !important;">
+            <div class="card-header bg-white border-0 pb-0">
+                <h3 class="mb-0">
+                    <i class="bi bi-lightning-charge-fill text-warning"></i> Energy Levels
+                </h3>
+            </div>
+            <div class="card-body">
+                <p>Find recipes based on their energy/calorie content:</p>
+                <div class="row">
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <strong class="text-success">Low Energy</strong><br>
+                            <small>Light, low-calorie meals</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <strong class="text-warning">Medium Energy</strong><br>
+                            <small>Moderate calorie content</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <strong class="text-danger">High Energy</strong><br>
+                            <small>High-calorie, filling meals</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-warning">
+                    <strong>Examples:</strong>
+                    <ul class="mb-0 mt-2">
+                        <li><code>"low energy breakfast recipes"</code></li>
+                        <li><code>"high energy dinner ideas"</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Examples -->
+        <div class="card shadow-sm mb-4 border-0" style="border-left: 4px solid #aa96da !important;">
+            <div class="card-header bg-white border-0 pb-0">
+                <h3 class="mb-0">
+                    <i class="bi bi-magic text-primary"></i> Advanced Examples
+                </h3>
+            </div>
+            <div class="card-body">
+                <p>Combine multiple preferences for better results:</p>
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <strong>Example 1:</strong><br>
+                        <code>"vegetarian pasta recipes with mushrooms, easy difficulty, medium energy"</code>
+                    </div>
+                    <div class="list-group-item">
+                        <strong>Example 2:</strong><br>
+                        <code>"chicken recipes with vegetables, no onions, hard difficulty"</code>
+                    </div>
+                    <div class="list-group-item">
+                        <strong>Example 3:</strong><br>
+                        <code>"vegan breakfast recipes, high energy, easy to make"</code>
+                    </div>
+                    <div class="list-group-item">
+                        <strong>Example 4:</strong><br>
+                        <code>"salmon dishes with lemon, avoid dairy, medium difficulty"</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="card shadow-sm mb-4 border-0 bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <div class="card-body p-4">
+                <h3 class="mb-3">
+                    <i class="bi bi-tips"></i> Pro Tips
+                </h3>
+                <ul class="mb-0">
+                    <li>Be specific about ingredients you want or don't want</li>
+                    <li>You can combine multiple preferences in one search</li>
+                    <li>Use natural language - write as you would speak</li>
+                    <li>The more details you provide, the better the results</li>
+                    <li>Don't worry about perfect grammar - our AI understands context</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div class="text-center mb-4">
+            <a href="{{ url_for('search') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-arrow-left"></i> Back to Search
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
